@@ -3,24 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>مندوب غماس</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#0B0F17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مندوب غماس" />
+  <title>مندوب غماس | التوصيل السريع</title>
+
+  <!-- أيقونة التطبيق المدمجة -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230B0F17'/%3E%3Ccircle cx='256' cy='256' r='190' fill='none' stroke='%23F5B841' stroke-width='20'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='%23F5B841' font-family='sans-serif' font-size='210' font-weight='bold'%3Eغ%3C/text%3E%3C/svg%3E" />
+
+  <!-- خط عربي عصري -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- مكتبة Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     :root {
-      --bg-main: #0A0A0A;
-      --bg-card: #141414;
-      --bg-elevated: #1C1C1C;
-      --gold: #D4AF37;
-      --gold-light: #F3D26C;
-      --gold-dim: rgba(212, 175, 55, 0.14);
-      --border-gold: rgba(212, 175, 55, 0.28);
-      --text-main: #F8F5EC;
-      --text-muted: #A69F8B;
-      --success: #22C55E;
-      --warning: #F59E0B;
+      --bg-main: #0B0F17;
+      --bg-card: #131926;
+      --bg-card-hover: #1A2234;
+      --bg-glass: rgba(19, 25, 38, 0.85);
+      --gold: #F5B841;
+      --gold-dark: #D99B26;
+      --gold-soft: rgba(245, 184, 65, 0.14);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.08);
+      --success: #10B981;
       --danger: #EF4444;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
     }
 
     * {
@@ -35,298 +51,350 @@
       background-color: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      line-height: 1.6;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
+      overflow-x: hidden;
     }
 
-    .app-header {
+    /* الهيدر العلوي */
+    .header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(10, 10, 10, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-gold);
-      padding: 12px 16px;
+      z-index: 50;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand-box {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold), #8F6B14);
-      color: #0A0A0A;
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #0B0F17;
+      font-size: 24px;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(245, 184, 65, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-info h1 {
       font-size: 18px;
-      box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
-    }
-
-    .brand-title {
-      font-size: 18px;
       font-weight: 800;
-      color: var(--gold-light);
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      background: var(--bg-elevated);
       color: var(--text-main);
-      border: 1px solid var(--border-gold);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .brand-info p {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 184, 65, 0.25);
+      cursor: pointer;
     }
 
-    .icon-btn.gold {
-      background: linear-gradient(135deg, var(--gold), #B68D22);
-      color: #0A0A0A;
-      border: none;
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
     }
 
+    .status-badge.connected {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--success);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .status-badge.connected .status-dot {
+      background: var(--success);
+    }
+
+    /* الحاوية الرئيسية */
     .container {
-      max-width: 780px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 16px;
+    }
+
+    /* بانر ترحيبي */
+    .hero-card {
+      background: linear-gradient(135deg, #172033 0%, #101622 100%);
+      border: 1px solid rgba(245, 184, 65, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, rgba(245, 184, 65, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* شريط البحث */
+    .search-box {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold);
+    }
+
+    /* العناوين */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
     }
 
     .section-title {
       font-size: 16px;
       font-weight: 800;
-      color: var(--gold-light);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      color: var(--text-main);
     }
 
-    .categories-bar {
+    /* الأقسام الأفقية */
+    .categories {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       overflow-x: auto;
       padding-bottom: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       scrollbar-width: none;
     }
 
-    .categories-bar::-webkit-scrollbar {
+    .categories::-webkit-scrollbar {
       display: none;
     }
 
-    .cat-pill {
-      white-space: nowrap;
-      padding: 8px 16px;
-      border-radius: 999px;
+    .cat-btn {
       background: var(--bg-card);
       color: var(--text-muted);
-      border: 1px solid var(--border-gold);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .cat-pill.active {
+    .cat-btn.active {
       background: var(--gold);
-      color: #0A0A0A;
+      color: #0B0F17;
       border-color: var(--gold);
+      box-shadow: 0 4px 14px rgba(245, 184, 65, 0.25);
     }
 
+    /* شبكة المنتجات */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
     }
 
-    .card {
+    @media (max-width: 360px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .product-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
       padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      transition: transform 0.15s, border-color 0.2s;
     }
 
-    .product-badge {
-      display: inline-block;
+    .product-card:active {
+      transform: scale(0.98);
+    }
+
+    .product-emoji {
+      width: 100%;
+      height: 84px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, #1A2234, #111723);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .product-cat {
       font-size: 11px;
+      color: var(--gold);
       font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--gold-dim);
-      color: var(--gold-light);
-      width: fit-content;
+      margin-bottom: 2px;
     }
 
     .product-name {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
-      color: var(--text-main);
+      margin-bottom: 4px;
+      line-height: 1.35;
     }
 
     .product-desc {
       font-size: 12px;
       color: var(--text-muted);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
     }
 
     .product-price {
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--gold);
     }
 
-    .stock-text {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .btn {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 12px;
+    .add-btn {
+      background: var(--gold);
+      color: #0B0F17;
       border: none;
-      font-size: 14px;
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      transition: background 0.2s;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #B48B20);
-      color: #0A0A0A;
+    .add-btn:active {
+      background: var(--gold-dark);
     }
 
-    .btn-outline {
-      background: transparent;
-      color: var(--gold-light);
-      border: 1px solid var(--border-gold);
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: #FCA5A5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .empty-state {
-      background: var(--bg-card);
-      border: 1px dashed var(--border-gold);
-      border-radius: 16px;
-      padding: 28px 18px;
-      text-align: center;
-      color: var(--text-muted);
-    }
-
-    .empty-state h3 {
-      color: var(--gold-light);
-      font-size: 16px;
-      margin-bottom: 6px;
-    }
-
-    .cart-bar {
-      position: fixed;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
-      max-width: 750px;
-      margin: 0 auto;
-      background: linear-gradient(135deg, #1B1608, #121212);
-      border: 1px solid var(--gold);
-      border-radius: 16px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 45;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      z-index: 60;
+    /* التبويبات */
+    .tab-view {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      overflow-y: auto;
     }
 
-    .modal-backdrop.open {
-      display: flex;
+    .tab-view.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
     }
 
-    .modal-box {
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* السلة والنماذج */
+    .card-box {
       background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 560px;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 18px;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-gold);
-      padding-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
       margin-bottom: 14px;
     }
 
-    .modal-head h3 {
-      color: var(--gold-light);
-      font-size: 17px;
-      font-weight: 800;
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
     }
 
-    .close-btn {
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border-gold);
-      border-radius: 8px;
-      width: 32px;
-      height: 32px;
-      cursor: pointer;
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0B0F17;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .qty-btn {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 18px;
       font-weight: 800;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
     }
 
     .form-group {
@@ -337,340 +405,330 @@
       display: block;
       font-size: 13px;
       font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      color: var(--text-muted);
     }
 
-    .form-control {
+    .form-group input, .form-group textarea {
       width: 100%;
-      background: var(--bg-elevated);
+      background: #0B0F17;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
       color: var(--text-main);
-      border: 1px solid var(--border-gold);
-      border-radius: 10px;
-      padding: 10px 12px;
       font-size: 14px;
       outline: none;
     }
 
-    .form-control:focus {
+    .form-group input:focus, .form-group textarea:focus {
       border-color: var(--gold);
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .status-tag {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-block;
-    }
-
-    .st-pending { background: rgba(245, 158, 11, 0.18); color: #FCD34D; }
-    .st-prep { background: rgba(212, 175, 55, 0.2); color: var(--gold-light); }
-    .st-road { background: rgba(59, 130, 246, 0.2); color: #93C5FD; }
-    .st-done { background: rgba(34, 197, 94, 0.2); color: #86EFAC; }
-
-    .tabs-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-gold);
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-      font-size: 13px;
+    .primary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #0B0F17;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 184, 65, 0.25);
     }
 
-    .tab-btn.active {
-      background: var(--gold);
-      color: #0A0A0A;
-      border-color: var(--gold);
+    .secondary-btn {
+      width: 100%;
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
     }
 
-    .switch-row {
+    /* الطلبات */
+    .order-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .order-status {
+      background: var(--gold-soft);
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 12px;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      padding: 4px;
+    }
+
+    .nav-item.active {
+      color: var(--gold);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .badge {
+      position: absolute;
+      top: 0;
+      right: 24%;
+      background: var(--danger);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-gold);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
+      justify-content: center;
+      padding: 0 5px;
     }
 
+    /* إشعار عائم */
     .toast {
       position: fixed;
-      top: 72px;
+      top: 82px;
       left: 50%;
-      transform: translateX(-50%);
-      background: #1A160B;
-      color: var(--gold-light);
+      transform: translateX(-50%) translateY(-20px);
+      background: #1E293B;
+      color: #fff;
       border: 1px solid var(--gold);
       padding: 10px 18px;
-      border-radius: 12px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      z-index: 90;
-      display: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      white-space: nowrap;
     }
 
     .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+    }
+
+    .empty-state span {
+      font-size: 42px;
       display: block;
+      margin-bottom: 10px;
     }
   </style>
 </head>
 <body>
 
-  <header class="app-header">
-    <div class="brand-box">
+  <!-- الهيدر -->
+  <header class="header">
+    <div class="brand">
       <div class="brand-logo">غ</div>
-      <div>
-        <div class="brand-title">مندوب غماس</div>
-        <div class="brand-sub">توصيل سريع • الدفع نقداً عند الاستلام</div>
+      <div class="brand-info">
+        <h1>مندوب غماس</h1>
+        <p>توصيل سريع • الدفع عند الاستلام</p>
       </div>
     </div>
-
-    <div class="header-actions" id="customerHeaderActions">
-      <button class="icon-btn" onclick="openModal('myOrdersModal'); renderMyOrders();">طلباتي</button>
-      <button class="icon-btn gold" onclick="openModal('settingsModal')">الضبط وحول التطبيق</button>
-    </div>
-
-    <div class="header-actions" id="staffHeaderActions" style="display:none;">
-      <button class="icon-btn" onclick="logoutStaff()">خروج للزبون</button>
-    </div>
+    <button id="connectionBadge" class="status-badge" onclick="switchTab('settings')">
+      <span class="status-dot"></span>
+      <span id="connectionText">وضع محلي</span>
+    </button>
   </header>
 
-  <div id="toastBox" class="toast"></div>
+  <!-- إشعار منبثق -->
+  <div id="toast" class="toast">تمت الإضافة للسلة</div>
 
-  <!-- واجهة الزبون -->
-  <main id="customerView" class="container">
-    <div class="section-title">
-      <span>الأقسام</span>
-      <span id="supabaseStatusBadge" style="font-size:11px; color:var(--text-muted);">وضع محلي</span>
-    </div>
-    <div id="categoriesBar" class="categories-bar"></div>
+  <main class="container">
 
-    <div class="section-title">
-      <span>المنتجات المتوفرة</span>
-      <span id="productsCountText" style="font-size:12px; color:var(--text-muted);"></span>
-    </div>
-    <div id="productsGrid" class="products-grid"></div>
+    <!-- 1. تبويب الرئيسية -->
+    <section id="tab-home" class="tab-view active">
+      <div class="hero-card">
+        <div class="hero-title">أهلاً بك في مندوب غماس 🚀</div>
+        <div class="hero-desc">اطلب احتياجاتك من المطاعم والأسواق في قضاء غماس ويصلك المندوب بأسرع وقت.</div>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن وجبة، منتج، أو قسم..." oninput="renderProducts()" />
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">الأقسام</h2>
+      </div>
+      <div class="categories" id="categoriesContainer"></div>
+
+      <div class="section-header">
+        <h2 class="section-title">المنتجات المتوفرة</h2>
+        <span id="productsCount" style="font-size: 12px; color: var(--text-muted);"></span>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- 2. تبويب السلة وإتمام الطلب -->
+    <section id="tab-cart" class="tab-view">
+      <div class="section-header">
+        <h2 class="section-title">سلة المشتريات</h2>
+      </div>
+
+      <div id="cartContainer"></div>
+
+      <div id="checkoutForm" class="card-box" style="display: none;">
+        <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 12px; color: var(--gold);">معلومات التوصيل</h3>
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" id="custName" placeholder="مثال: علي حسين" />
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="custPhone" placeholder="078XXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label>العنوان في غماس (الحي / أقرب نقطة دالة)</label>
+          <input type="text" id="custAddress" placeholder="مثال: حي الحسين - قرب السوق الكبير" />
+        </div>
+        <div class="form-group">
+          <label>ملاحظات للمندوب (اختياري)</label>
+          <textarea id="custNotes" rows="2" placeholder="أي تفاصيل إضافية..."></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin: 14px 0; font-weight:800; font-size:15px;">
+          <span>المجموع الكلي:</span>
+          <span id="cartTotalText" style="color: var(--gold);">0 د.ع</span>
+        </div>
+
+        <button class="primary-btn" onclick="submitOrder()">تأكيد وإرسال الطلب للمندوب</button>
+      </div>
+    </section>
+
+    <!-- 3. تبويب طلباتي -->
+    <section id="tab-orders" class="tab-view">
+      <div class="section-header">
+        <h2 class="section-title">طلباتي السابقة</h2>
+        <button onclick="loadOrders()" style="background:none; border:none; color:var(--gold); font-weight:700; font-size:13px; cursor:pointer;">تحديث ↻</button>
+      </div>
+      <div id="ordersList"></div>
+    </section>
+
+    <!-- 4. تبويب الإعدادات وربط Supabase -->
+    <section id="tab-settings" class="tab-view">
+      <div class="card-box">
+        <h2 class="section-title" style="margin-bottom: 6px;">ربط قاعدة البيانات (Supabase)</h2>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.6;">
+          أدخل رابط المشروع والمفتاح العام (Anon Key) لمزامنة المنتجات والطلبات مباشرة، أو اتركها فارغة للعمل في الوضع المحلي التجريبي.
+        </p>
+
+        <div class="form-group">
+          <label>Supabase Project URL</label>
+          <input type="url" id="sbUrl" placeholder="https://xxxxx.supabase.co" dir="ltr" />
+        </div>
+
+        <div class="form-group">
+          <label>Supabase Anon Public Key</label>
+          <input type="text" id="sbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." dir="ltr" />
+        </div>
+
+        <button class="primary-btn" onclick="saveSupabaseConfig()">حفظ والاتصال بـ Supabase</button>
+        <button class="secondary-btn" onclick="resetSupabaseConfig()">إلغاء الربط والعودة للوضع المحلي</button>
+      </div>
+
+      <div class="card-box">
+        <h3 style="font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 6px;">تثبيت التطبيق على الشاشة الرئيسية</h3>
+        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">
+          من متصفح Chrome اضغط على القائمة (⋮) في الأعلى ثم اختر <strong>الإضافة إلى الشاشة الرئيسية (Add to Home screen)</strong> ليظهر كتطبيق مستقل على هاتفك.
+        </p>
+      </div>
+    </section>
+
   </main>
 
-  <!-- شريط السلة للزبون -->
-  <div id="cartBar" class="cart-bar" style="display:none;">
-    <div>
-      <div style="font-size:13px; font-weight:800; color:var(--gold-light);" id="cartSummaryCount">0 منتج</div>
-      <div style="font-size:15px; font-weight:800;" id="cartSummarySubtotal">0 د.ع</div>
-    </div>
-    <button class="icon-btn gold" onclick="openModal('cartModal'); renderCartModal();">إتمام الطلب</button>
-  </div>
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+      <span class="nav-icon">🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-item" data-tab="cart" onclick="switchTab('cart')">
+      <span class="nav-icon">🛒</span>
+      <span id="cartBadge" class="badge" style="display: none;">0</span>
+      <span>السلة</span>
+    </button>
+    <button class="nav-item" data-tab="orders" onclick="switchTab('orders')">
+      <span class="nav-icon">📦</span>
+      <span>طلباتي</span>
+    </button>
+    <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
+      <span class="nav-icon">⚙️</span>
+      <span>الضبط</span>
+    </button>
+  </nav>
 
-  <!-- واجهة المندوب -->
-  <section id="driverView" class="container" style="display:none;">
-    <div class="card" style="margin-bottom:14px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="font-size:16px; font-weight:800; color:var(--gold-light);" id="driverNameTitle">واجهة المندوب</div>
-          <div style="font-size:12px; color:var(--text-muted);" id="driverPhoneTitle"></div>
-        </div>
-        <span id="driverActiveOrdersBadge" class="product-badge">0 طلب نشط</span>
-      </div>
+  <script>
+    // بيانات افتراضية جاهزة للعمل الفوري
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "وجبة شاورما دبل", category: "مطاعم", price: 5000, desc: "شاورما دجاج مع بطاطا مقرمشة وثومية", emoji: "🌯" },
+      { id: 2, name: "بيتزا سوبريم وسط", category: "مطاعم", price: 9000, desc: "عجينة طازجة مع جبن موزاريلا وخضار", emoji: "🍕" },
+      { id: 3, name: "سلة فواكه مشكلة", category: "أسواق", price: 7500, desc: "تشكيلة فواكه موسمية طازجة يومياً", emoji: "🍎" },
+      { id: 4, name: "كرتون مياه معدنية", category: "أسواق", price: 3000, desc: "24 عبوة مياه نقية مع توصيل سريع", emoji: "💧" },
+      { id: 5, name: "بقلاوة بالفستق (نصف كيلو)", category: "حلويات", price: 8000, desc: "حلويات شرقية طازجة مقرمشة", emoji: "🍯" },
+      { id: 6, name: "طلب خاص / توصيل غرض", category: "خدمات", price: 2000, desc: "توصيل أي غرض أو أوراق داخل قضاء غماس", emoji: "🛵" }
+    ];
 
-      <div style="margin-top:12px;">
-        <div class="switch-row">
-          <div>
-            <div style="font-size:14px; font-weight:700;">حالة التوفر لاستلام الطلبات</div>
-            <div style="font-size:11px; color:var(--text-muted);">يمكن استلام عدة طلبات أثناء التوفر</div>
-          </div>
-          <input type="checkbox" id="driverAvailableToggle" onchange="toggleDriverAvailability(this.checked)" style="width:20px; height:20px; accent-color:var(--gold);" />
-        </div>
+    let products = [...DEFAULT_PRODUCTS];
+    let selectedCategory = "الكل";
+    let cart = JSON.parse(localStorage.getItem("mg_cart") || "[]");
+    let localOrders = JSON.parse(localStorage.getItem("mg_orders") || "[]");
+    let supabaseClient = null;
 
-        <div class="switch-row" style="margin-bottom:0;">
-          <div>
-            <div style="font-size:14px; font-weight:700;">مشاركة الموقع الجغرافي (GPS)</div>
-            <div style="font-size:11px; color:var(--text-muted);" id="driverCoordsText">الموقع غير محدّث</div>
-          </div>
-          <button class="icon-btn gold" onclick="updateDriverLocation()">تحديث موقعي</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-title">الطلبات المسندة إليك</div>
-    <div id="driverOrdersList"></div>
-  </section>
-
-  <!-- واجهة المدير -->
-  <section id="adminView" class="container" style="display:none;">
-    <div class="section-title">لوحة إدارة «مندوب غماس»</div>
-
-    <div class="tabs-row">
-      <button class="tab-btn active" id="tabBtnCatalog" onclick="switchAdminTab('catalog')">الأقسام والمنتجات</button>
-      <button class="tab-btn" id="tabBtnZones" onclick="switchAdminTab('zones')">مناطق التوصيل</button>
-      <button class="tab-btn" id="tabBtnDrivers" onclick="switchAdminTab('drivers')">المندوبون</button>
-      <button class="tab-btn" id="tabBtnOrders" onclick="switchAdminTab('orders')">الطلبات</button>
-    </div>
-
-    <div id="adminTabCatalog">
-      <div class="card" style="margin-bottom:14px;">
-        <h4 style="color:var(--gold-light); margin-bottom:8px;">إضافة قسم جديد</h4>
-        <div class="row-2">
-          <input type="text" id="newCatName" class="form-control" placeholder="اسم القسم (مثلاً: مواد غذائية)" />
-          <button class="btn btn-gold" onclick="addCategory()">إضافة القسم</button>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:14px;">
-        <h4 style="color:var(--gold-light); margin-bottom:8px;">إضافة منتج جديد</h4>
-        <div class="form-group">
-          <label>القسم</label>
-          <select id="newProdCat" class="form-control"></select>
-        </div>
-        <div class="form-group">
-          <label>اسم المنتج</label>
-          <input type="text" id="newProdName" class="form-control" placeholder="اسم المنتج" />
-        </div>
-        <div class="form-group">
-          <label>الوصف</label>
-          <input type="text" id="newProdDesc" class="form-control" placeholder="وصف مختصر للمنتج" />
-        </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label>السعر (د.ع عدد صحيح)</label>
-            <input type="number" id="newProdPrice" class="form-control" min="0" step="1" placeholder="1000" />
-          </div>
-          <div class="form-group">
-            <label>المخزون</label>
-            <input type="number" id="newProdStock" class="form-control" min="0" step="1" placeholder="10" />
-          </div>
-        </div>
-        <button class="btn btn-gold" onclick="addProduct()">حفظ المنتج</button>
-      </div>
-
-      <div id="adminProductsList"></div>
-    </div>
-
-    <div id="adminTabZones" style="display:none;">
-      <div class="card" style="margin-bottom:14px;">
-        <h4 style="color:var(--gold-light); margin-bottom:8px;">إضافة منطقة توصيل</h4>
-        <div class="row-2">
-          <input type="text" id="newZoneName" class="form-control" placeholder="اسم المنطقة في غماس" />
-          <input type="number" id="newZoneFee" class="form-control" min="0" step="1" placeholder="أجرة التوصيل (د.ع)" />
-        </div>
-        <button class="btn btn-gold" style="margin-top:10px;" onclick="addZone()">إضافة المنطقة</button>
-      </div>
-      <div id="adminZonesList"></div>
-    </div>
-
-    <div id="adminTabDrivers" style="display:none;">
-      <div class="card" style="margin-bottom:14px;">
-        <h4 style="color:var(--gold-light); margin-bottom:8px;">إنشاء حساب مندوب جديد</h4>
-        <div class="form-group">
-          <label>اسم المندوب</label>
-          <input type="text" id="newDriverName" class="form-control" placeholder="الاسم الثلاثي للمندوب" />
-        </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label>رقم الهاتف</label>
-            <input type="tel" id="newDriverPhone" class="form-control" placeholder="07xxxxxxxxx" />
-          </div>
-          <div class="form-group">
-            <label>كلمة المرور الأولية</label>
-            <input type="password" id="newDriverPass" class="form-control" placeholder="كلمة المرور" />
-          </div>
-        </div>
-        <button class="btn btn-gold" onclick="addDriver()">إنشاء حساب المندوب</button>
-      </div>
-      <div id="adminDriversList"></div>
-    </div>
-
-    <div id="adminTabOrders" style="display:none;">
-      <div id="adminOrdersList"></div>
-    </div>
-  </section>
-
-  <!-- نافذة السلة وتأكيد الطلب -->
-  <div id="cartModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>سلة المشتريات وتأكيد الطلب</h3>
-        <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
-      </div>
-      <div id="cartItemsContainer" style="margin-bottom:14px;"></div>
-
-      <div class="form-group">
-        <label>اسم الزبون *</label>
-        <input type="text" id="custName" class="form-control" placeholder="أدخل اسمك الكامل" />
-      </div>
-      <div class="form-group">
-        <label>رقم الهاتف *</label>
-        <input type="tel" id="custPhone" class="form-control" placeholder="07xxxxxxxxx" />
-      </div>
-      <div class="form-group">
-        <label>منطقة التوصيل *</label>
-        <select id="custZoneSelect" class="form-control" onchange="updateCheckoutTotals()"></select>
-      </div>
-      <div class="form-group">
-        <label>عنوان التوصيل التفصيلي *</label>
-        <input type="text" id="custAddress" class="form-control" placeholder="المحلة / الزقاق / أقرب نقطة دالة" />
-      </div>
-      <div class="form-group">
-        <label>الموقع الجغرافي (GPS)</label>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <button type="button" class="icon-btn" onclick="captureCustomerLocation()">تحديد موقعي الآن</button>
-          <span id="custCoordsDisplay" style="font-size:12px; color:var(--text-muted);">لم يتم تحديد الموقع بعد</span>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:14px; background:var(--bg-elevated);">
-        <div style="display:flex; justify-content:space-between; font-size:13px;">
-          <span>مجموع المنتجات:</span>
-          <span id="checkoutSubtotal">0 د.ع</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:13px;">
-          <span>أجرة التوصيل:</span>
-          <span id="checkoutDeliveryFee">0 د.ع</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800; color:var(--gold-light); border-top:1px solid var(--border-gold); padding-top:8px; margin-top:6px;">
-          <span>الإجمالي (نقداً عند الاستلام):</span>
-          <span id="checkoutTotal">0 د.ع</span>
-        </div>
-      </div>
-
-      <button class="btn btn-gold" onclick="submitCustomerOrder()">تأكيد الطلب (الدفع نقداً عند الاستلام)</button>
-    </div>
-  </div>
-
-  <!-- نافذة طلباتي -->
-  <div id="myOrdersModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>طلباتي وحالتها</h3>
-        <button class="close-btn" onclick="closeModal('myOrdersModal')">✕</button>
-      </div>
-      <div id="myOrdersContainer"></div>
-    </div>
-  </div>
-
-  <!-- نافذة الضبط وحول التطبيق (تضم بوابة الطاقم وإعدادات Supabase) -->
-  <div id="settingsModal" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>الضبط وحول التطبيق</h3>
-        <button class="close-btn" onclick="closeModal('settingsModal')">✕</button>
-      </div>
-
-      <div class="
+    // إنشاء Manifest ديناميكي لدعم الت
