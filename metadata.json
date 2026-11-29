@@ -1,0 +1,8 @@
+{
+  "name": "مندوب غماس",
+  "description": "تطبيق متجر وتوصيل متكامل باللغة العربية (RTL) للزبائن والمندوبين والمدير مرتبط بـ Supabase مع تسعير بالدينار العراقي والدفع نقداً عند الاستلام.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

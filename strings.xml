@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">مندوب غماس</string>
+    <string name="role_customer">الزبون</string>
+    <string name="role_courier">المندوب</string>
+    <string name="role_admin">المدير</string>
+    <string name="nav_store">المتجر</string>
+    <string name="nav_cart">السلة</string>
+    <string name="nav_orders">طلباتي</string>
+    <string name="currency_iqd">د.ع</string>
+    <string name="payment_cod">الدفع نقداً عند الاستلام</string>
+    <string name="hero_subtitle">تسوق فاخر وتوصيل فوري إلى باب منزلك</string>
 </resources>
