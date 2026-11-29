@@ -116,6 +116,10 @@
       font-size: 15px;
       font-weight: 800;
       margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .cats {
@@ -223,16 +227,19 @@
     }
 
     .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       padding: 10px 0;
       border-bottom: 1px solid rgba(255,255,255,0.08);
-      gap: 8px;
     }
 
     .row:last-child {
       border-bottom: none;
+    }
+
+    .row-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .qty-box {
@@ -265,7 +272,7 @@
       font-weight: 700;
     }
 
-    .field input {
+    .field input, .field select {
       width: 100%;
       background: #0B0F17;
       color: #FFFFFF;
@@ -300,6 +307,37 @@
       font-weight: 700;
       cursor: pointer;
       margin-top: 8px;
+    }
+
+    .del-btn {
+      background: #1D273E;
+      color: #F5B841;
+      border: 1px solid rgba(245, 184, 65, 0.3);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tools {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255,255,255,0.12);
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .admin-tools input, .admin-tools select {
+      background: #0B0F17;
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 12px;
+      width: 100%;
     }
 
     .page {
@@ -368,7 +406,7 @@
         <p>توصيل سريع • غماس</p>
       </div>
     </div>
-    <button type="button" class="pill-btn" onclick="openPage('settings')">الضبط</button>
+    <button type="button" class="pill-btn" onclick="openPage('admin')">المدير</button>
   </header>
 
   <main class="container">
@@ -411,23 +449,66 @@
     </section>
 
     <section id="page-orders" class="page">
-      <div class="section-title">طلباتي</div>
+      <div class="section-title">
+        <span>طلباتي</span>
+        <button type="button" class="pill-btn" onclick="drawOrders()">تحديث</button>
+      </div>
       <div id="ordersBox" class="box"></div>
     </section>
 
-    <section id="page-settings" class="page">
-      <div class="section-title">إعدادات Supabase</div>
-      <div class="box">
+    <section id="page-admin" class="page">
+      <div id="adminLogin" class="box">
+        <div class="section-title">دخول المدير / المندوب</div>
         <div class="field">
-          <label>Project URL</label>
-          <input id="sbUrl" type="text" placeholder="https://xxxx.supabase.co" dir="ltr" />
+          <label>رمز الدخول (الافتراضي: 1234)</label>
+          <input id="adminCodeInput" type="password" placeholder="أدخل رمز الدخول" />
         </div>
-        <div class="field">
-          <label>Anon Key</label>
-          <input id="sbKey" type="text" placeholder="eyJ..." dir="ltr" />
+        <button type="button" class="main-btn" onclick="loginAdmin()">دخول</button>
+      </div>
+
+      <div id="adminPanel" style="display:none;">
+        <div class="box">
+          <div class="section-title">
+            <span>إضافة منتج جديد</span>
+            <button type="button" class="del-btn" onclick="logoutAdmin()">خروج</button>
+          </div>
+          <div class="field">
+            <label>اسم المنتج</label>
+            <input id="pName" type="text" placeholder="مثال: كباب عراقي" />
+          </div>
+          <div class="field">
+            <label>القسم</label>
+            <select id="pCat">
+              <option value="مطاعم">مطاعم</option>
+              <option value="أسواق">أسواق</option>
+              <option value="حلويات">حلويات</option>
+              <option value="خدمات">خدمات</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>السعر (د.ع)</label>
+            <input id="pPrice" type="number" placeholder="مثال: 6000" />
+          </div>
+          <div class="field">
+            <label>الأيقونة</label>
+            <input id="pIcon" type="text" value="🛍️" />
+          </div>
+          <div class="field">
+            <label>الوصف</label>
+            <input id="pDesc" type="text" placeholder="وصف مختصر" />
+          </div>
+          <button type="button" class="main-btn" onclick="addProduct()">إضافة المنتج</button>
         </div>
-        <button type="button" class="main-btn" onclick="saveSettings()">حفظ الإعدادات</button>
-        <button type="button" class="sub-btn" onclick="clearSettings()">مسح الإعدادات</button>
+
+        <div class="box">
+          <div class="section-title">الطلبات وسعر التوصيل</div>
+          <div id="adminOrdersBox"></div>
+        </div>
+
+        <div class="box">
+          <div class="section-title">المنتجات الحالية</div>
+          <div id="adminProductsBox"></div>
+        </div>
       </div>
     </section>
 
@@ -446,14 +527,16 @@
       <span>📦</span>
       <span>طلباتي</span>
     </button>
-    <button type="button" id="nav-settings" class="nav-btn" onclick="openPage('settings')">
-      <span>⚙️</span>
-      <span>الضبط</span>
+    <button type="button" id="nav-admin" class="nav-btn" onclick="openPage('admin')">
+      <span>🛵</span>
+      <span>المدير</span>
     </button>
   </nav>
 
   <script>
-    var ITEMS = [
+    var ADMIN_PASS = "1234";
+
+    var DEFAULT_ITEMS = [
       { id: 1, name: "شاورما دبل", cat: "مطاعم", price: 5000, desc: "لفة شاورما دجاج مع مقبلات", icon: "🌯" },
       { id: 2, name: "بيتزا وسط", cat: "مطاعم", price: 9000, desc: "بيتزا ساخنة بالجبن والخضار", icon: "🍕" },
       { id: 3, name: "سلة فواكه", cat: "أسواق", price: 7500, desc: "فواكه طازجة متنوعة", icon: "🍎" },
@@ -462,9 +545,25 @@
       { id: 6, name: "توصيل غرض", cat: "خدمات", price: 2000, desc: "نقل غرض داخل غماس", icon: "🛵" }
     ];
 
-    var activeCat = "الكل";
+    function getSaved(key, defVal) {
+      try {
+        var raw = localStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return defVal.slice();
+    }
+
+    function setSaved(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    var ITEMS = getSaved("mg_items", DEFAULT_ITEMS);
+    var orders = getSaved("mg_orders", []);
     var cart = [];
-    var orders = [];
+    var activeCat = "الكل";
+    var adminAuthed = false;
 
     function toast(text) {
       var el = document.getElementById("msg");
@@ -478,13 +577,10 @@
 
     function openPage(name) {
       var pages = document.querySelectorAll(".page");
-      for (var i = 0; i < pages.length; i++) {
-        pages[i].classList.remove("active");
-      }
+      for (var i = 0; i < pages.length; i++) pages[i].classList.remove("active");
       var navs = document.querySelectorAll(".nav-btn");
-      for (var j = 0; j < navs.length; j++) {
-        navs[j].classList.remove("active");
-      }
+      for (var j = 0; j < navs.length; j++) navs[j].classList.remove("active");
+
       var targetPage = document.getElementById("page-" + name);
       if (targetPage) targetPage.classList.add("active");
       var targetNav = document.getElementById("nav-" + name);
@@ -492,6 +588,7 @@
 
       if (name === "cart") drawCart();
       if (name === "orders") drawOrders();
+      if (name === "admin") drawAdmin();
     }
 
     function drawCats() {
@@ -528,7 +625,7 @@
             + '    <div class="card-desc">' + p.desc + '</div>'
             + '  </div>'
             + '  <div class="card-bottom">'
-            + '    <span class="price">' + p.price.toLocaleString() + ' د.ع</span>'
+            + '    <span class="price">' + Number(p.price).toLocaleString() + ' د.ع</span>'
             + '    <button type="button" class="add-btn" onclick="addItem(' + p.id + ')">+ أضف</button>'
             + '  </div>'
             + '</div>';
@@ -539,9 +636,7 @@
 
     function updateCartCount() {
       var count = 0;
-      for (var i = 0; i < cart.length; i++) {
-        count += cart[i].qty;
-      }
+      for (var i = 0; i < cart.length; i++) count += cart[i].qty;
       document.getElementById("cartLabel").textContent = "السلة (" + count + ")";
     }
 
@@ -561,7 +656,7 @@
         }
       }
       if (!found) {
-        cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+        cart.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty: 1 });
       }
       updateCartCount();
       toast("تمت إضافة " + prod.name);
@@ -571,9 +666,7 @@
       for (var i = 0; i < cart.length; i++) {
         if (cart[i].id === id) {
           cart[i].qty += diff;
-          if (cart[i].qty <= 0) {
-            cart.splice(i, 1);
-          }
+          if (cart[i].qty <= 0) cart.splice(i, 1);
           break;
         }
       }
@@ -597,7 +690,7 @@
         var c = cart[i];
         total += c.price * c.qty;
         html += ''
-          + '<div class="row">'
+          + '<div class="row row-flex">'
           + '  <div>'
           + '    <div style="font-weight:800; font-size:14px;">' + c.name + '</div>'
           + '    <div style="color:#F5B841; font-size:12px;">' + (c.price * c.qty).toLocaleString() + ' د.ع</div>'
@@ -610,7 +703,7 @@
           + '</div>';
       }
       box.innerHTML = html;
-      document.getElementById("totalRow").textContent = "المجموع: " + total.toLocaleString() + " د.ع";
+      document.getElementById("totalRow").textContent = "المجموع: " + total.toLocaleString() + " د.ع (+ سعر التوصيل)";
       orderBox.style.display = "block";
     }
 
@@ -625,8 +718,10 @@
       }
 
       var total = 0;
+      var listText = [];
       for (var i = 0; i < cart.length; i++) {
         total += cart[i].price * cart[i].qty;
+        listText.push(cart[i].name + " ×" + cart[i].qty);
       }
 
       orders.unshift({
@@ -634,9 +729,13 @@
         name: name,
         phone: phone,
         addr: addr,
-        total: total
+        itemsText: listText.join("، "),
+        total: total,
+        delivery: 0,
+        status: "قيد الانتظار"
       });
 
+      setSaved("mg_orders", orders);
       cart = [];
       updateCartCount();
       toast("تم تسجيل الطلب");
@@ -653,43 +752,155 @@
       var html = "";
       for (var i = 0; i < orders.length; i++) {
         var o = orders[i];
+        var deliv = Number(o.delivery || 0);
+        var finalTotal = Number(o.total || 0) + deliv;
         html += ''
           + '<div class="row">'
-          + '  <div>'
+          + '  <div class="row-flex">'
           + '    <div style="font-weight:800; color:#F5B841;">طلب #' + o.id + '</div>'
-          + '    <div style="font-size:13px;">' + o.name + ' - ' + o.phone + '</div>'
-          + '    <div style="font-size:12px; color:#94A3B8;">' + o.addr + '</div>'
+          + '    <div style="font-size:12px; color:#F5B841; font-weight:700;">' + (o.status || "قيد الانتظار") + '</div>'
           + '  </div>'
-          + '  <div style="font-weight:800;">' + o.total.toLocaleString() + ' د.ع</div>'
+          + '  <div style="font-size:13px;">' + o.name + ' - ' + o.phone + '</div>'
+          + '  <div style="font-size:12px; color:#94A3B8;">' + o.addr + '</div>'
+          + '  <div style="font-size:12px; color:#CBD5E1; margin-top:3px;">' + (o.itemsText || "") + '</div>'
+          + '  <div style="font-size:12px; color:#94A3B8; margin-top:4px;">المنتجات: ' + Number(o.total || 0).toLocaleString() + ' د.ع • التوصيل: ' + deliv.toLocaleString() + ' د.ع</div>'
+          + '  <div style="font-weight:800; color:#F5B841; margin-top:3px;">المجموع الكلي: ' + finalTotal.toLocaleString() + ' د.ع</div>'
           + '</div>';
       }
       box.innerHTML = html;
     }
 
-    function saveSettings() {
-      var u = document.getElementById("sbUrl").value.trim();
-      var k = document.getElementById("sbKey").value.trim();
-      try {
-        localStorage.setItem("mg_u", u);
-        localStorage.setItem("mg_k", k);
-      } catch (e) {}
-      toast("تم حفظ الإعدادات");
+    function loginAdmin() {
+      var val = document.getElementById("adminCodeInput").value.trim();
+      if (val === ADMIN_PASS) {
+        adminAuthed = true;
+        document.getElementById("adminCodeInput").value = "";
+        drawAdmin();
+        toast("تم الدخول");
+      } else {
+        toast("الرمز غير صحيح");
+      }
     }
 
-    function clearSettings() {
-      document.getElementById("sbUrl").value = "";
-      document.getElementById("sbKey").value = "";
-      try {
-        localStorage.removeItem("mg_u");
-        localStorage.removeItem("mg_k");
-      } catch (e) {}
-      toast("تم المسح");
+    function logoutAdmin() {
+      adminAuthed = false;
+      drawAdmin();
     }
 
-    try {
-      document.getElementById("sbUrl").value = localStorage.getItem("mg_u") || "";
-      document.getElementById("sbKey").value = localStorage.getItem("mg_k") || "";
-    } catch (e) {}
+    function drawAdmin() {
+      document.getElementById("adminLogin").style.display = adminAuthed ? "none" : "block";
+      document.getElementById("adminPanel").style.display = adminAuthed ? "block" : "none";
+      if (adminAuthed) {
+        drawAdminOrders();
+        drawAdminProducts();
+      }
+    }
+
+    function addProduct() {
+      var name = document.getElementById("pName").value.trim();
+      var cat = document.getElementById("pCat").value;
+      var price = Number(document.getElementById("pPrice").value);
+      var icon = document.getElementById("pIcon").value.trim() || "🛍️";
+      var desc = document.getElementById("pDesc").value.trim() || "متوفر للتوصيل";
+
+      if (!name || !price) {
+        toast("اكتب الاسم والسعر");
+        return;
+      }
+
+      ITEMS.unshift({
+        id: Date.now(),
+        name: name,
+        cat: cat,
+        price: price,
+        icon: icon,
+        desc: desc
+      });
+
+      setSaved("mg_items", ITEMS);
+      document.getElementById("pName").value = "";
+      document.getElementById("pPrice").value = "";
+      document.getElementById("pDesc").value = "";
+      drawProducts();
+      drawAdminProducts();
+      toast("تمت إضافة المنتج");
+    }
+
+    function deleteProduct(id) {
+      var next = [];
+      for (var i = 0; i < ITEMS.length; i++) {
+        if (ITEMS[i].id !== id) next.push(ITEMS[i]);
+      }
+      ITEMS = next;
+      setSaved("mg_items", ITEMS);
+      drawProducts();
+      drawAdminProducts();
+      toast("تم الحذف");
+    }
+
+    function drawAdminProducts() {
+      var box = document.getElementById("adminProductsBox");
+      if (ITEMS.length === 0) {
+        box.innerHTML = '<p style="color:#94A3B8;">لا توجد منتجات</p>';
+        return;
+      }
+      var html = "";
+      for (var i = 0; i < ITEMS.length; i++) {
+        var p = ITEMS[i];
+        html += ''
+          + '<div class="row row-flex">'
+          + '  <div>'
+          + '    <div style="font-weight:800; font-size:13px;">' + p.icon + ' ' + p.name + ' <span style="color:#F5B841;">(' + Number(p.price).toLocaleString() + ' د.ع)</span></div>'
+          + '    <div style="font-size:11px; color:#94A3B8;">' + p.cat + '</div>'
+          + '  </div>'
+          + '  <button type="button" class="del-btn" onclick="deleteProduct(' + p.id + ')">حذف</button>'
+          + '</div>';
+      }
+      box.innerHTML = html;
+    }
+
+    function drawAdminOrders() {
+      var box = document.getElementById("adminOrdersBox");
+      if (orders.length === 0) {
+        box.innerHTML = '<p style="color:#94A3B8;">لا توجد طلبات</p>';
+        return;
+      }
+      var html = "";
+      for (var i = 0; i < orders.length; i++) {
+        var o = orders[i];
+        var deliv = Number(o.delivery || 0);
+        var st = o.status || "قيد الانتظار";
+        html += ''
+          + '<div class="row">'
+          + '  <div style="font-weight:800; color:#F5B841;">طلب #' + o.id + ' • ' + o.name + '</div>'
+          + '  <div style="font-size:12px;">الهاتف: ' + o.phone + ' | العنوان: ' + o.addr + '</div>'
+          + '  <div style="font-size:12px; color:#94A3B8;">المنتجات: ' + Number(o.total || 0).toLocaleString() + ' د.ع</div>'
+          + '  <div class="admin-tools">'
+          + '    <input id="d-' + i + '" type="number" placeholder="سعر التوصيل" value="' + deliv + '" />'
+          + '    <select id="s-' + i + '">'
+          + '      <option value="قيد الانتظار" ' + (st === "قيد الانتظار" ? "selected" : "") + '>قيد الانتظار</option>'
+          + '      <option value="جاري التوصيل" ' + (st === "جاري التوصيل" ? "selected" : "") + '>جاري التوصيل</option>'
+          + '      <option value="تم التسليم" ' + (st === "تم التسليم" ? "selected" : "") + '>تم التسليم</option>'
+          + '    </select>'
+          + '    <button type="button" class="add-btn" onclick="saveOrderAdmin(' + i + ')">حفظ</button>'
+          + '  </div>'
+          + '</div>';
+      }
+      box.innerHTML = html;
+    }
+
+    function saveOrderAdmin(idx) {
+      var o = orders[idx];
+      if (!o) return;
+      var fee = Number(document.getElementById("d-" + idx).value);
+      var st = document.getElementById("s-" + idx).value;
+      o.delivery = isNaN(fee) || fee < 0 ? 0 : fee;
+      o.status = st;
+      setSaved("mg_orders", orders);
+      drawAdminOrders();
+      drawOrders();
+      toast("تم حفظ سعر التوصيل");
+    }
 
     drawCats();
     drawProducts();
